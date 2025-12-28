@@ -1,0 +1,8 @@
+[project]
+name = "antiaiaiclub"
+version = "0.1.0"
+requires-python = ">=3.14.0"
+dependencies = [
+    "fastapi[standard]>=0.128.0",
+    "sqlalchemy>=2.0.45",
+]

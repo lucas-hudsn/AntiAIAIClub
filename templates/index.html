@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Create a New Post</h2>
+    <form action="/add-post" method="post">
+        <input type="text" name="title" placeholder="Blog Title" required><br><br>
+        <textarea name="content" placeholder="Write something..." required></textarea><br><br>
+        <button type="submit">Publish</button>
+    </form>
+
+    <hr>
+
+    <h1>Latest Stories</h1>
+    {% for post in posts %}
+        <article>
+            <h2>{{ post.title }}</h2>
+            <small>{{ post.created_at.strftime('%Y-%m-%d') }}</small>
+            <p>{{ post.content }}</p>
+        </article>
+    {% endfor %}
+{% endblock %}
